@@ -358,13 +358,25 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--ink); }
 
+/* WhatsApp demo links */
+.wa-float { position: fixed; right: max(24px, env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 9; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px 12px 14px; border-radius: 999px; background: #25D366; color: #FFFFFF; font: 700 .95rem var(--f-body); text-decoration: none; box-shadow: 0 14px 30px -12px rgba(18,140,70,.8); transition: transform .2s; }
+.wa-float:hover { transform: translateY(-2px); }
+footer { padding-bottom: 104px; }
+.wa-float .fi { width: 24px; height: 24px; }
+.btn-wa { background: #25D366; color: #FFFFFF; border-color: #25D366; }
+.btn-wa .fi { width: 20px; height: 20px; }
+.btn-wa:hover { background: #1EBE5B; }
 /* Mobile sticky CTA */
 .m-cta { display: none; }
 @media (max-width: 640px) {
   .m-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; background: var(--surface); border-top: 1px solid var(--line);
     padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
-  .m-cta .btn { width: 100%; }
-  .m-offer { display: block; margin-top: 6px; text-align: center; font-size: .78rem; font-weight: 600; line-height: 1.2; color: #D11A2A; }
+  .m-cta { display: grid !important; grid-template-columns: minmax(0, 1fr) 48px; gap: 10px; align-items: stretch; }
+  .m-cta .btn { width: 100%; padding-inline: 12px; }
+  .m-wa { display: grid; place-items: center; border-radius: 14px; background: #25D366; color: #FFFFFF; box-shadow: 0 10px 20px -10px rgba(37,211,102,.9); }
+  .m-wa .fi { width: 28px; height: 28px; }
+  .wa-float { display: none !important; }
+  .m-offer { grid-column: 1 / -1; display: block; margin-top: -4px; text-align: center; font-size: .78rem; font-weight: 600; line-height: 1.2; color: #D11A2A; }
   footer { padding-bottom: 132px; }
   section { padding-block: 64px; }
 }
@@ -482,6 +494,7 @@ details[open] { border-color: #BFE6D6; }
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fi-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
   <symbol id="fi-marker" viewBox="0 0 24 24"><path d="M12 6L12 6Q10.32 6 9.16 7.16Q8 8.32 8 10Q8 11.68 9.16 12.84Q10.32 14 12 14Q13.68 14 14.84 12.84Q16 11.68 16 10Q16 8.32 14.84 7.16Q13.68 6 12 6ZM12 12L12 12Q11.20 12 10.60 11.40Q10 10.80 10 10Q10 9.20 10.60 8.60Q11.20 8 12 8Q12.80 8 13.40 8.60Q14 9.20 14 10Q14 10.80 13.40 11.40Q12.80 12 12 12ZM12 24L12 24Q10.72 24 9.56 23.44Q8.40 22.88 7.68 21.76L7.68 21.76Q1.92 13.84 1.92 10.08L1.92 10.08Q1.92 7.36 3.28 5.04Q4.64 2.72 6.96 1.36Q9.28 0 12 0Q14.72 0 17.04 1.36Q19.36 2.72 20.72 5.04Q22.08 7.36 22.08 10.08L22.08 10.08Q22.08 13.84 16.32 21.76L16.32 21.76Q15.60 22.88 14.44 23.44Q13.28 24 12 24ZM12 2.16L12 2.16Q9.84 2.16 8.04 3.24Q6.24 4.32 5.20 6.12Q4.16 7.92 4.16 10.08L4.16 10.08Q4.16 11.60 5.52 14.28Q6.88 16.96 9.44 20.56L9.44 20.56Q9.92 21.12 10.60 21.48Q11.28 21.84 12 21.84Q12.72 21.84 13.40 21.48Q14.08 21.12 14.56 20.56L14.56 20.56Q17.12 16.96 18.48 14.28Q19.84 11.60 19.84 10.08L19.84 10.08Q19.84 7.92 18.80 6.12Q17.76 4.32 15.96 3.24Q14.16 2.16 12 2.16Z"/></symbol>
   <symbol id="fi-calendar-plus" viewBox="0 0 24 24"><path d="M18.96 2L19.04 2L18 2L18 0.96Q18 0.56 17.72 0.28Q17.44 0 17 0Q16.56 0 16.28 0.28Q16 0.56 16 1.04L16 1.04L16 2L8 2L8 0.96Q8 0.56 7.72 0.28Q7.44 0 7 0Q6.56 0 6.28 0.28Q6 0.56 6 1.04L6 1.04L6 2L5.04 2Q3.68 2 2.52 2.68Q1.36 3.36 0.68 4.52Q0 5.68 0 7.04L0 7.04L0 18.96Q0 20.32 0.68 21.48Q1.36 22.64 2.52 23.32Q3.68 24 5.04 24L5.04 24L19.04 24Q20.32 24 21.48 23.32Q22.64 22.64 23.32 21.48Q24 20.32 24 18.96L24 18.96L24 6.96Q24 5.68 23.32 4.52Q22.64 3.36 21.48 2.68Q20.32 2 18.96 2L18.96 2ZM5.04 4L5.04 4L19.04 4Q20.24 4 21.12 4.88Q22 5.76 22 6.96L22 6.96L22 8L2 8L2 6.96Q2 5.76 2.88 4.88Q3.76 4 5.04 4ZM18.96 22L19.04 22L5.04 22Q3.76 22 2.88 21.12Q2 20.24 2 18.96L2 18.96L2 10L22 10L22 18.96Q22 20.24 21.12 21.12Q20.24 22 18.96 22L18.96 22ZM16 16L16 16Q16 16.40 15.72 16.68Q15.44 16.96 14.96 16.96L14.96 16.96L13.04 16.96L13.04 18.96Q12.96 19.44 12.68 19.72Q12.40 20 12 20Q11.60 20 11.32 19.72Q11.04 19.44 11.04 19.04L11.04 19.04L11.04 16.96L8.96 16.96Q8.56 16.96 8.28 16.68Q8 16.40 8 16Q8 15.60 8.28 15.32Q8.56 15.04 8.96 15.04L8.96 15.04L11.04 15.04L11.04 12.96Q11.04 12.56 11.32 12.28Q11.60 12 12 12Q12.40 12 12.72 12.28Q13.04 12.56 13.04 13.04L13.04 13.04L13.04 14.96L15.04 14.96Q15.44 14.96 15.72 15.28Q16 15.60 16 16Z"/></symbol>
   <symbol id="fi-list-check" viewBox="0 0 24 24"><path d="M4 6.98L4 6.98Q2.72 6.98 1.84 6.10L1.84 6.10L0.32 4.74Q0 4.42 0 4.02Q0 3.62 0.28 3.30Q0.56 2.98 0.96 2.98Q1.36 2.98 1.68 3.22L1.68 3.22L3.28 4.66Q3.52 4.98 3.96 4.98Q4.40 4.98 4.72 4.66L4.72 4.66L8.32 1.22Q8.64 0.98 9.04 1.02Q9.44 1.06 9.72 1.34Q10 1.62 10 2.02Q10 2.42 9.68 2.74L9.68 2.74L6.08 6.10Q5.20 6.98 4 6.98ZM24 4.98L24 4.98Q24 4.58 23.72 4.26Q23.44 3.94 23.04 3.94L23.04 3.94L13.04 3.94Q12.56 3.94 12.28 4.26Q12 4.58 12 4.98Q12 5.38 12.28 5.70Q12.56 6.02 12.96 6.02L12.96 6.02L23.04 6.02Q23.44 5.94 23.72 5.66Q24 5.38 24 4.98ZM6.08 14.10L6.08 14.10L9.68 10.74Q10.16 10.34 10 9.74Q9.84 9.14 9.28 8.98Q8.72 8.82 8.32 9.22L8.32 9.22L4.72 12.66Q4.40 12.98 4 12.98Q3.60 12.98 3.28 12.66L3.28 12.66L1.68 11.14Q1.44 10.82 1 10.82Q0.56 10.82 0.28 11.10Q0 11.38 0 11.82Q0 12.26 0.32 12.50L0.32 12.50L1.84 14.10Q2.72 14.98 3.96 14.98Q5.20 14.98 6.08 14.10ZM24 12.98L24 12.98Q24 12.58 23.72 12.26Q23.44 11.94 23.04 11.94L23.04 11.94L13.04 11.94Q12.56 11.94 12.28 12.26Q12 12.58 12 12.98Q12 13.38 12.28 13.70Q12.56 14.02 12.96 14.02L12.96 14.02L23.04 14.02Q23.44 14.02 23.72 13.70Q24 13.38 24 12.98ZM6.08 22.10L6.08 22.10L9.68 18.74Q10.16 18.34 10 17.74Q9.84 17.14 9.28 16.98Q8.72 16.82 8.32 17.22L8.32 17.22L4.72 20.66Q4.40 20.98 3.96 20.98Q3.52 20.98 3.28 20.66L3.28 20.66L1.68 19.22Q1.36 18.98 0.96 18.98Q0.56 18.98 0.28 19.30Q0 19.62 0 20.02Q0 20.42 0.32 20.74L0.32 20.74L1.84 22.10Q2.72 22.98 3.96 22.98Q5.20 22.98 6.08 22.10ZM24 20.98L24 20.98Q24 20.58 23.72 20.30Q23.44 20.02 23.04 20.02L23.04 20.02L13.04 20.02Q12.56 19.94 12.28 20.26Q12 20.58 12 20.98Q12 21.38 12.28 21.66Q12.56 21.94 12.96 21.94L12.96 21.94L23.04 21.94Q23.44 21.94 23.72 21.66Q24 21.38 24 20.98Z"/></symbol>
@@ -920,6 +933,7 @@ details[open] { border-color: #BFE6D6; }
       <p>Sign up today and take attendance on the phone from tomorrow. At month end, the numbers are ready.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="https://dune.dyzo.ai/register">Get 3 Months Free Trial →</a>
+        <a class="btn btn-wa" href="https://wa.me/918852885766?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20DUNE." target="_blank" rel="noopener"><svg class="fi" aria-hidden="true"><use href="#fi-whatsapp"/></svg> Need a demo? WhatsApp us</a>
         <a class="btn btn-ghost" href="https://dune.dyzo.ai/login">Login</a>
       </div>
     </div>
@@ -941,7 +955,8 @@ details[open] { border-color: #BFE6D6; }
   </div>
 </footer>
 
-<div class="m-cta"><a class="btn btn-primary" href="https://dune.dyzo.ai/register">Get 3 Months Free Trial →</a><span class="m-offer">limited time offer</span></div>
+<a class="wa-float" href="https://wa.me/918852885766?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20DUNE." target="_blank" rel="noopener"><svg class="fi" aria-hidden="true"><use href="#fi-whatsapp"/></svg> Need a demo?</a>
+<div class="m-cta"><a class="btn btn-primary" href="https://dune.dyzo.ai/register">Get 3 Months Free Trial →</a><a class="m-wa" href="https://wa.me/918852885766?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20DUNE." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg class="fi" aria-hidden="true"><use href="#fi-whatsapp"/></svg></a><span class="m-offer">limited time offer</span></div>
 
 <script>
 (function () {
@@ -1022,9 +1037,9 @@ details[open] { border-color: #BFE6D6; }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href]'); if (!a) return;
     var u = new URL(a.href), name = u.hostname === 'play.google.com' ? 'play_store_click' : u.hostname === 'apps.apple.com' ? 'app_store_click' :
-      u.hostname === 'dune.dyzo.ai' && u.pathname === '/register' ? 'try_free_click' : '';
+      u.hostname === 'dune.dyzo.ai' && u.pathname === '/register' ? 'try_free_click' : u.hostname === 'wa.me' ? 'whatsapp_click' : '';
     if (!name) return;
-    var sec = a.closest('section, header, .m-cta');
+    var sec = a.closest('section, header, .m-cta, .wa-float');
     dl.push({ event: name, button_location: sec ? sec.id || sec.className.split(' ')[0] || 'page_end' : 'page' });
   });
   document.querySelectorAll('.vid').forEach(function (v) {
