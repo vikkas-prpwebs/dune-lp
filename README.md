@@ -1,6 +1,6 @@
 # DUNE landing page
 
-Landing page and product videos for [DUNE](https://dune.dyzo.ai), the attendance, leave and salary app for offices with 10–50 people.
+Landing page and product videos for [DUNE](https://dune.dyzo.ai), the attendance, leave and salary app for teams of every size.
 
 ## Pages
 
