@@ -32,6 +32,10 @@ node record.js "http://localhost:8765/product-video.html?rec" ../videos/dune-pro
 node record.js "http://localhost:8765/product-video-916.html?rec" ../videos/dune-product-video-9x16.mp4 30 1080 1920
 ```
 
+## Hosting
+
+The page lives at `https://dune.dyzo.ai/` (the canonical, `og:url` and `og:image` tags point there). Serve `index.html`, `favicon.svg`, `dune-by-dyzo.svg`, `img/` and `videos/web/` from the site root; the app keeps `/register`, `/login`, `/privacy-policy` and `/terms-and-conditions`.
+
 ## Before going live
 
 - Confirm salary slips, geo-fencing and the setup times with the product team.
