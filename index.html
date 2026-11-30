@@ -1011,15 +1011,26 @@ details[open] { border-color: #BFE6D6; }
 })();
 </script>
 <script>
-// Tracking. Paste the Google Tag Manager ID to switch it on; GA4, Google Ads, Meta Pixel and Clarity are set up inside GTM.
+// Tracking. Paste the Google Tag Manager ID to switch it on; GA4, Google Ads and Clarity are set up inside GTM.
+// Paste the Meta Pixel ID to switch the pixel on directly (leave it empty if the pixel is added through GTM instead).
 (function () {
   var GTM_ID = '';
+  var META_PIXEL_ID = '1673546667819011';
   var dl = window.dataLayer = window.dataLayer || [];
   if (GTM_ID) {
     dl.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     var g = document.createElement('script'); g.async = true;
     g.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID; document.head.appendChild(g);
   }
+  if (META_PIXEL_ID) {
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  // Meta events for each button click: sign-up click is the Lead, WhatsApp is Contact, store clicks are custom events.
+  var META_EVENTS = { try_free_click: ['track', 'Lead'], whatsapp_click: ['track', 'Contact'], play_store_click: ['trackCustom', 'PlayStoreClick'], app_store_click: ['trackCustom', 'AppStoreClick'] };
 
   // Pass campaign parameters on to sign-up and the app stores
   var keep = /^(utm_[a-z]+|gclid|gbraid|wbraid|fbclid)$/, from = new URLSearchParams(location.search), tags = new URLSearchParams();
@@ -1040,12 +1051,15 @@ details[open] { border-color: #BFE6D6; }
       u.hostname === 'dune.dyzo.ai' && u.pathname === '/register' ? 'try_free_click' : u.hostname === 'wa.me' ? 'whatsapp_click' : '';
     if (!name) return;
     var sec = a.closest('section, header, .m-cta, .wa-float');
-    dl.push({ event: name, button_location: sec ? sec.id || sec.className.split(' ')[0] || 'page_end' : 'page' });
+    var where = sec ? sec.id || sec.className.split(' ')[0] || 'page_end' : 'page';
+    dl.push({ event: name, button_location: where });
+    if (window.fbq && META_EVENTS[name]) fbq(META_EVENTS[name][0], META_EVENTS[name][1], { content_name: where });
   });
   document.querySelectorAll('.vid').forEach(function (v) {
     v.addEventListener('play', function () { dl.push({ event: 'video_play', video_name: 'product_video' }); }, { once: true });
   });
 })();
 </script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1673546667819011&ev=PageView&noscript=1"></noscript>
 </body>
 </html>
