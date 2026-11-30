@@ -34,7 +34,7 @@ node record.js "http://localhost:8765/product-video-916.html?rec" ../videos/dune
 
 ## Hosting
 
-The page lives at `https://dune.dyzo.ai/` (the canonical, `og:url` and `og:image` tags point there). Serve `index.html`, `favicon.svg`, `dune-by-dyzo.svg`, `img/` and `videos/web/` from the site root; the app keeps `/register`, `/login`, `/privacy-policy` and `/terms-and-conditions`.
+The page is an ad landing page at `https://dune.dyzo.ai/attendance-app/`, separate from the home page (`og:url` and `og:image` point there). It carries `noindex`, so search engines leave it out: keep it out of the sitemap, and don't block it in `robots.txt`, since Google Ads and Meta need to crawl it and search engines need to see the `noindex`. Put `index.html`, `favicon.svg`, `dune-by-dyzo.svg`, `img/` and `videos/web/` in an `attendance-app/` folder. Asset paths are relative, so `/attendance-app` without the trailing slash must redirect to `/attendance-app/`, or the images and videos load from the site root instead.
 
 ## Before going live
 
