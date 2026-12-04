@@ -13,7 +13,6 @@
 <meta property="og:image" content="https://dune.dyzo.ai/assets/poster-pricing.jpg">
 <meta name="theme-color" content="#F4B860">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="preload" as="image" href="assets/app-team.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
@@ -32,10 +31,13 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;co
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:6px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+/* wider container on bigger screens */
+@media (min-width:1500px){:root{--wrap:1440px}}
+@media (min-width:1800px){:root{--wrap:1600px}}
 h1,h2,h3{margin:0;line-height:1.04}
-h2{font-size:clamp(32px,4.6vw,56px);font-weight:700;letter-spacing:-.03em}
-h3{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+h2{font-size:clamp(32px,4.6vw,56px);font-weight:600;letter-spacing:-.03em}
+h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 p{margin:0}
 .lead{font-size:clamp(18px,1.6vw,20px);font-weight:300;color:var(--body);line-height:1.55;max-width:34em}
 .sec{padding:112px 0}
@@ -135,7 +137,7 @@ html{scroll-padding-top:104px}
 .kiara-link{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--purple);text-decoration:none;padding:10px 0;margin-bottom:14px}
 .kiara-link .i{width:16px;height:16px}
 .kiara-link:hover{text-decoration:underline}
-.hero h1{font-size:clamp(42px,5.4vw,72px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.hero h1{font-size:clamp(42px,5.4vw,72px);font-weight:600;letter-spacing:-.04em;line-height:1}
 .hero .lead{margin-top:24px}
 .hero .cta-row{margin-top:32px}
 .fine{margin-top:16px;font-size:15px;color:var(--grey);max-width:32em}
@@ -144,11 +146,123 @@ html{scroll-padding-top:104px}
 .stores a{display:block;padding:4px 0}
 .stores img{height:44px;width:auto}
 
-.hero-vis{position:relative;height:620px}
-.hero-vis::before{content:"";position:absolute;top:0;bottom:-40px;left:4%;right:-50vw;background:var(--amber);border-radius:40px 0 0 40px}
-.hero-vis .ph{position:absolute;filter:drop-shadow(0 26px 34px rgba(60,30,10,.30))}
-.hero-vis .ph-back{width:250px;right:4%;top:40px;transform:rotate(4deg)}
-.hero-vis .ph-front{width:272px;left:13%;top:92px;transform:rotate(-3deg)}
+
+/* hero animation: from the live /attendance-management-software page */
+.hero-vis{position:relative;min-width:0}
+.hero-vis::before{content:"";position:absolute;inset:0 -24px;background:var(--amber);border-radius:40px;pointer-events:none}
+#hv{--brand:#7C4FE0;--brand-dk:#6236C9;--charcoal:#1B1922;--app:#8B2CF5;--green:#16A34A;--green-soft:#E3F5EA;--amber-soft:#FDF1DC;--muted:#615A74;position:relative;width:100%;max-width:600px;height:600px;margin:0 auto;line-height:1.5}
+#hv svg{display:block}
+#hv .hv-stage { position: absolute; left: 0px; top: 0px; width: 600px; height: 600px; transform-origin: left top; }
+#hv .map { position: absolute; left: 0px; top: 34px; width: 440px; height: 536px; border-radius: 34px; overflow: hidden; background: rgb(243, 239, 231); box-shadow: rgba(37, 18, 85, 0.35) 0px 30px 70px -30px, rgba(27, 25, 34, 0.06) 0px 0px 0px 1px inset; }
+#hv .map svg.roads { position: absolute; inset: 0px; }
+#hv .fence { position: absolute; left: 85px; top: 136px; width: 260px; height: 260px; border-radius: 50%; border: 2px dashed var(--brand); background: rgba(124, 79, 224, 0.09); transition: background 0.4s, border-color 0.4s, box-shadow 0.4s; }
+#hv .fence.on { background: rgba(124, 79, 224, 0.18); border-style: solid; box-shadow: rgba(124, 79, 224, 0.08) 0px 0px 0px 8px; }
+#hv .fence-ring { position: absolute; left: 85px; top: 136px; width: 260px; height: 260px; border-radius: 50%; border: 2px solid var(--brand); opacity: 0; animation: 3.6s ease-out 0s infinite normal none running fx-ring; }
+@keyframes fx-ring { 
+  0% { transform: scale(0.55); opacity: 0.6; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
+#hv .office { position: absolute; left: 189px; top: 240px; width: 52px; height: 52px; border-radius: 16px; background: var(--charcoal); display: grid; place-items: center; box-shadow: rgba(27, 25, 34, 0.7) 0px 12px 26px -10px; }
+#hv .office svg { width: 26px; height: 26px; }
+#hv .office-tag { position: absolute; left: 215px; top: 302px; transform: translate(-50%); white-space: nowrap; font-size: 11px; font-weight: 700; background: rgb(255, 255, 255); color: var(--ink); padding: 5px 10px; border-radius: 999px; box-shadow: rgba(27, 25, 34, 0.35) 0px 6px 14px -6px; }
+#hv .map-k { position: absolute; left: 150px; top: 22px; font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--brand); background: rgba(255, 255, 255, 0.9); padding: 7px 11px; border-radius: 999px; }
+#hv .walker { position: absolute; left: 0px; top: 0px; width: 0px; height: 0px; will-change: transform; }
+#hv .walker .me { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(140deg,#9A6CF0,var(--brand-dk)); border: 3px solid rgb(255, 255, 255); display: grid; place-items: center; box-shadow: rgba(37, 18, 85, 0.7) 0px 10px 22px -8px; }
+#hv .walker .me svg { width: 26px; height: 26px; }
+@keyframes fx-bob { 
+  0% { margin-top: 0px; }
+  100% { margin-top: -4px; }
+}
+#hv .walker .gps { position: absolute; left: -9px; top: 22px; width: 18px; height: 7px; border-radius: 50%; background: rgba(37, 18, 85, 0.25); }
+#hv .walker .bub { position: absolute; left: 0px; top: -60px; transform: translate(-50%); white-space: nowrap; background: var(--charcoal); color: rgb(255, 255, 255); font-size: 11px; font-weight: 600; padding: 6px 10px; border-radius: 10px; font-variant-numeric: tabular-nums; }
+#hv .walker .bub::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border-width: 5px 5px 0px; border-style: solid solid none; border-right-color: transparent; border-left-color: transparent; border-image: none; border-bottom-color: currentcolor; border-top-color: var(--charcoal); }
+#hv .walker .bub i { font-style: normal; color: var(--amber); }
+#hv .toast { position: absolute; left: 0px; top: 508px; width: 272px; text-align: left; display: flex; align-items: center; gap: 10px; background: rgb(255, 255, 255); border-radius: 16px; padding: 11px 14px 11px 11px; box-shadow: rgba(37, 18, 85, 0.45) 0px 18px 40px -16px; opacity: 0; transform: translateY(10px); transition: opacity 0.35s, transform 0.35s; }
+#hv .toast.vis { opacity: 1; transform: none; }
+#hv .toast .ic { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; flex: 0 0 auto; }
+#hv .toast .ic svg { width: 18px; height: 18px; }
+#hv .toast > div { min-width: 0px; }
+#hv .toast b { display: block; font-size: 12.5px; white-space: nowrap; }
+#hv .toast span { display: block; font-size: 11.5px; color: var(--muted); }
+#hv .toast.in .ic { background: var(--green-soft); color: var(--green); }
+#hv .toast.out .ic { background: var(--amber-soft); color: rgb(183, 121, 31); }
+#hv .phone { position: absolute; right: 0px; top: 0px; width: 282px; height: 584px; border-radius: 44px; background: rgb(18, 17, 23); padding: 9px; box-shadow: rgba(37, 18, 85, 0.65) 0px 40px 80px -30px, rgb(45, 43, 51) 0px 0px 0px 2px inset; }
+#hv .phone::before { content: ""; position: absolute; left: 50%; top: 18px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: rgb(5, 5, 7); z-index: 3; box-shadow: rgb(30, 29, 36) 0px 0px 0px 3px inset; }
+#hv .scr { position: relative; width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: rgb(242, 240, 247); font-family: Roboto, system-ui, sans-serif; color: rgb(17, 17, 17); }
+#hv .a-bar { background: rgb(255, 255, 255); border-radius: 0px 0px 18px 18px; padding: 36px 16px 12px; display: flex; align-items: center; justify-content: space-between; box-shadow: rgba(0, 0, 0, 0.03) 0px 1px; }
+#hv .a-bar .l { display: flex; align-items: center; gap: 10px; }
+#hv .a-bar .ham { width: 17px; height: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+#hv .a-bar .ham i { display: block; height: 2px; border-radius: 2px; background: rgb(26, 26, 26); }
+#hv .a-bar .nm { font-size: 19px; font-weight: 700; color: var(--app); letter-spacing: -0.01em; }
+#hv .a-bar .pp { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(140deg, rgb(244, 184, 96), rgb(229, 140, 58)); color: rgb(255, 255, 255); display: grid; place-items: center; font-size: 12px; font-weight: 800; border: 2px solid rgb(255, 255, 255); box-shadow: rgb(228, 224, 236) 0px 0px 0px 1px; }
+#hv .a-hi { padding: 12px 16px 10px; font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; }
+#hv .a-days { display: flex; gap: 7px; padding: 0px 12px; overflow: hidden; }
+#hv .a-day { flex: 0 0 auto; width: 41px; height: 48px; border-radius: 11px; background: rgb(255, 255, 255); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 2px; }
+#hv .a-day small { font-size: 8.5px; font-weight: 600; color: rgb(68, 68, 68); }
+#hv .a-day b { font-size: 14.5px; font-weight: 700; line-height: 1.1; }
+#hv .a-day.on { background: var(--app); color: rgb(255, 255, 255); }
+#hv .a-day.on small { color: rgb(235, 221, 255); }
+#hv .a-day.on b::after { content: ""; display: block; width: 3px; height: 3px; border-radius: 50%; background: rgb(255, 255, 255); margin: 2px auto 0px; }
+#hv .a-today { margin: 12px 12px 0px; background: rgb(255, 255, 255); border-radius: 16px; padding: 13px 12px 12px; border: 1px solid rgb(236, 233, 242); }
+#hv .a-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+#hv .a-today h4 { margin: 0px; font-size: 17px; font-weight: 700; }
+#hv .a-meta { font-size: 8.5px; color: rgb(107, 107, 118); line-height: 1.45; margin-top: 5px; }
+#hv .a-meta .dist { font-weight: 600; transition: color 0.3s; }
+#hv .a-meta .dist.in { color: var(--green); }
+#hv .a-times { display: flex; flex-direction: column; gap: 7px; }
+#hv .a-t { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#hv .a-t .ti { width: 23px; height: 23px; border-radius: 7px; background: rgb(240, 230, 255); display: grid; place-items: center; }
+#hv .a-t .ti svg { width: 13px; height: 13px; stroke: var(--app); }
+#hv .a-t.set { animation: 0.45s ease 0s 1 normal none running fx-pop; }
+@keyframes fx-pop { 
+  0% { transform: scale(1); }
+  40% { transform: scale(1.08); color: var(--app); }
+  100% { transform: scale(1); }
+}
+#hv .a-btn { position: relative; overflow: hidden; margin-top: 13px; height: 38px; border-radius: 999px; background: var(--app); color: rgb(255, 255, 255); display: grid; place-items: center; font-size: 14px; font-weight: 700; transition: background 0.3s, transform 0.15s; }
+#hv .a-tabs { margin: 12px 10px 0px; background: rgb(255, 255, 255); border-radius: 13px; padding: 3px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgb(236, 233, 242); }
+#hv .a-tabs span { font-size: 10.5px; font-weight: 600; color: rgb(107, 107, 118); text-align: center; padding: 6px 0px; border-radius: 10px; }
+#hv .a-tabs span.on { background: var(--app); color: rgb(255, 255, 255); }
+#hv .a-cal { margin: 8px 10px 0px; background: rgb(255, 255, 255); border-radius: 14px; padding: 10px 12px 40px; border: 1px solid rgb(236, 233, 242); text-align: center; }
+#hv .a-cal b { display: block; font-size: 13px; }
+#hv .a-cal small { display: block; font-size: 9px; color: rgb(136, 136, 136); }
+#hv .a-cal .g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 7px; font-size: 9px; color: rgb(119, 119, 119); }
+#hv .a-cal .g i { font-style: normal; padding: 4px 0px; border-radius: 5px; }
+#hv .a-cal .g i.d1 { background: var(--app); color: rgb(255, 255, 255); font-weight: 700; }
+#hv .a-nav { position: absolute; left: 0px; right: 0px; bottom: 0px; background: rgb(255, 255, 255); border-radius: 20px 20px 0px 0px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 9px 4px 16px; box-shadow: rgba(0, 0, 0, 0.15) 0px -6px 16px -10px; }
+#hv .a-nav span { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 8.5px; color: rgb(68, 68, 68); }
+#hv .a-nav svg { width: 18px; height: 18px; stroke: rgb(59, 59, 69); }
+#hv .a-nav span.on svg { stroke: var(--app); }
+/* the punch moment: phone screen takeover, burst on the person, fence changes colour */
+#hv .flash{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(27,25,34,.38);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+#hv .flash.show{opacity:1;visibility:visible;transition:opacity .3s}
+#hv .flash .card{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:22px 16px 20px;border-radius:22px;background:#fff;color:#16131F;box-shadow:0 18px 40px -16px rgba(20,10,50,.5);transform:translateY(14px);transition:transform .3s}
+#hv .flash.show .card{transform:none}
+#hv .flash .fl-ic{width:56px;height:56px;border-radius:50%;background:var(--green-soft);color:#15803D;display:grid;place-items:center;margin-bottom:10px}
+#hv .flash .fl-ic svg{width:30px;height:30px}
+#hv .flash b{font-size:19px;font-weight:600;line-height:1.2}
+#hv .flash strong{font-size:16px;font-weight:600;color:#15803D}
+#hv .flash small{font-size:11.5px;color:var(--muted);margin-top:4px}
+#hv .flash.out .fl-ic{background:var(--amber-soft);color:#9A5B00}
+#hv .flash.out strong{color:#9A5B00}
+#hv .burst{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:5px solid var(--green);opacity:0;pointer-events:none}
+#hv .walker.hit-in .burst,#hv .walker.hit-out .burst{animation:fx-burst .9s ease-out 3}
+#hv .walker.hit-in .b2,#hv .walker.hit-out .b2{animation-delay:.3s}
+#hv .walker.hit-out .burst{border-color:#1B1922}
+@keyframes fx-burst{from{transform:scale(.6);opacity:1}to{transform:scale(3);opacity:0}}
+#hv .tag{position:absolute;left:0;top:32px;z-index:2;transform:translateX(-50%) scale(0);white-space:nowrap;font-size:15px;font-weight:800;color:#fff;background:#15803D;border:2px solid #fff;border-radius:999px;padding:4px 14px;transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
+#hv .walker.hit-in .tag,#hv .walker.hit-out .tag{transform:translateX(-50%) scale(1)}
+#hv .walker.hit-out .tag{background:#1B1922}
+#hv .fence.hit-in{background:rgba(22,163,74,.3);border-color:#15803D;box-shadow:0 0 0 12px rgba(22,163,74,.18)}
+#hv .fence.hit-out{background:rgba(244,184,96,.35);border-color:#B7791F;box-shadow:0 0 0 12px rgba(244,184,96,.28)}
+@media (prefers-reduced-motion:reduce){#hv .flash{display:none}#hv .burst{animation:none!important}}
+#hv .phone::before{z-index:6}
+/* smaller phone, so it never covers the geo-fence circle */
+#hv .phone{transform:scale(.9);transform-origin:right center}
+#hv .walker.walk .me{animation:fx-bob .42s ease-in-out infinite alternate}
+#hv .a-btn.done{background:#CDB4FA}
+@media (prefers-reduced-motion:reduce){#hv .fence-ring,#hv .a-t.set{animation:none}}
+@media (max-width:1020px){.hero-vis{width:100%;max-width:600px;margin:0 auto}.hero-vis::before{inset:-4px -14px;border-radius:24px}}
 
 .call{position:absolute;z-index:3;color:var(--ink);display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 16px 12px 12px;box-shadow:var(--shadow);max-width:300px}
 .call b{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
@@ -156,17 +270,30 @@ html{scroll-padding-top:104px}
 .ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--lav);color:var(--purple)}
 .ib.am{background:var(--amber-l);color:#9A5B00}
 .ib.dk{background:var(--dark);color:var(--amber)}
-.hero-vis .c1{left:0;top:120px}
-.hero-vis .c2{right:-2%;top:330px}
 
 /* facts strip: plain icon, title, one line */
-.facts{position:relative;z-index:4;margin-top:-32px}
+.facts{position:relative;z-index:4}
 .facts ul{list-style:none;margin:0;padding:28px 0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 40px -28px rgba(40,20,90,.35)}
 .facts li{display:flex;gap:14px;align-items:flex-start;padding:0 28px;border-left:1px solid var(--line)}
 .facts li:first-child{border-left:0}
 .facts .i{width:24px;height:24px;color:var(--purple);margin-top:1px}
 .facts b{display:block;font-size:17px;font-weight:700;line-height:1.35}
 .facts small{display:block;font-size:15px;color:var(--body);line-height:1.45;margin-top:4px}
+
+/* auto punch */
+.auto .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.auto .lead{margin-top:20px}
+.auto .lead strong,.hero .lead strong{font-weight:600;color:var(--ink)}
+.auto-note{margin-top:20px;font-size:15px;color:var(--grey);max-width:34em}
+.auto-note a{color:var(--purple);font-weight:600}
+.auto-card{background:var(--lav-2);border:1px solid var(--lav);border-radius:28px;padding:32px;display:grid;gap:24px}
+.auto-card ol{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.auto-card li{display:flex;gap:16px;align-items:flex-start}
+.auto-card li b{display:block;font-size:19px;font-weight:700;line-height:1.35}
+.auto-card li small{display:block;font-size:15px;color:var(--body)}
+.auto-card figure{margin:0}
+.auto-card figure img{width:100%;border-radius:16px;box-shadow:var(--shadow)}
+.auto-card figcaption{margin-top:10px;font-size:13px;color:var(--grey)}
 
 /* register vs DUNE — the memorable element */
 .reg-grid{display:grid;grid-template-columns:150px 1fr 1fr;position:relative}
@@ -203,7 +330,7 @@ html{scroll-padding-top:104px}
 .step .time{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
 .step .time b{font-size:clamp(44px,5vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1}
 .step .time span{font-size:15px;font-weight:600;color:var(--grey)}
-.step h3{font-size:clamp(26px,2.6vw,34px);font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.step h3{font-size:clamp(26px,2.6vw,34px);font-weight:600;letter-spacing:-.025em;line-height:1.1}
 .step p{margin-top:16px;color:var(--body)}
 .checks{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
 .checks li{display:flex;gap:12px;font-size:16px}
@@ -244,7 +371,10 @@ html{scroll-padding-top:104px}
 .kiara .cta-row{margin-top:36px}
 .kiara .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
 .kiara .btn-line:hover{border-color:#fff}
-.kiara-vis{position:relative;padding-bottom:70px}
+.kiara-vis{display:flex;justify-content:center}
+.kiara-vis img{width:340px}
+.panel .peek.web{padding:48px 0 0 40px;justify-content:flex-start}
+.panel .peek.web img{width:760px;max-width:none;align-self:flex-start;border-radius:12px}
 .browser{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
 .browser .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#24212B}
 .browser .bar i{width:11px;height:11px;border-radius:50%;background:#4A4654}
@@ -264,7 +394,7 @@ html{scroll-padding-top:104px}
 .panel .peek img{width:300px;flex:none;filter:drop-shadow(0 24px 30px rgba(40,20,90,.22))}
 .panel .txt{padding:48px}
 .panel .where{font-size:15px;color:var(--grey);margin-top:6px}
-.panel h3{font-size:30px;font-weight:700;letter-spacing:-.025em}
+.panel h3{font-size:30px;font-weight:600;letter-spacing:-.025em}
 .panel .checks li{font-size:17px}
 
 /* founder */
@@ -311,8 +441,35 @@ html{scroll-padding-top:104px}
 .price-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:32px}
 .price-cta p{font-size:15px;color:var(--grey)}
 
+/* blog cards */
+.blog{background:var(--lav-2)}
+.blog-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:40px}
+.posts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.post{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.post:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(40,20,90,.45)}
+.post img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--lav)}
+.post-txt{padding:22px 24px 26px;display:grid;gap:10px}
+.post-meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--grey)}
+.post h3{font-size:20px;line-height:1.35}
+.post h3 a{color:inherit;text-decoration:none}
+.post h3 a::after{content:"";position:absolute;inset:0}
+.post:hover h3 a{color:var(--purple)}
+.post-txt > p:last-child{font-size:15px;color:var(--body);line-height:1.55}
+@media (max-width:900px){.posts{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}}
+
 /* faq */
 .faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+/* iPhone mockup under the FAQ heading, desktop only */
+.iphone{position:relative;width:min(280px,100%);margin:40px auto 0;padding:9px;border-radius:50px;background:#1B1922;box-shadow:inset 0 0 0 2px #4A4756,0 40px 70px -34px rgba(40,20,90,.55)}
+.iphone::before,.iphone::after{content:"";position:absolute;width:4px;border-radius:3px;background:#34313D}
+.iphone::before{left:-3px;top:108px;height:92px}
+.iphone::after{right:-3px;top:140px;height:70px}
+.isc{border-radius:42px;overflow:hidden;background:#fff}
+.isc img{width:100%;display:block}
+.ibar{position:relative;display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 18px 0 26px;background:#F4F2F7}
+.ibar b{font-size:13px;font-weight:600}
+.ibar svg{width:50px;height:14px;fill:currentColor;color:#16131F}
+.island{position:absolute;left:50%;top:9px;width:78px;height:23px;margin-left:-39px;border-radius:20px;background:#000}
 .faq h2{font-size:clamp(30px,3.6vw,44px)}
 .faq .lead{margin-top:16px}
 .faq .lead a{color:var(--purple);font-weight:600;display:inline-block;padding:10px 0}
@@ -325,7 +482,7 @@ details[open] summary::after{transform:rotate(-135deg);top:32px}
 details p{padding:0 40px 24px 0;color:var(--body)}
 
 /* final */
-.final{padding:0 0 112px}
+.final{padding:112px 0}
 .final-box{background:var(--amber);border-radius:32px;padding:80px 64px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
 .final h2{font-size:clamp(34px,4.6vw,60px)}
 .final p{font-size:19px;color:#3A2A10;margin-top:18px;max-width:30em}
@@ -343,7 +500,7 @@ details p{padding:0 40px 24px 0;color:var(--body)}
 .ftr .stores a{border-radius:8px}
 .ftr .stores img{outline:1px solid rgba(255,255,255,.2);border-radius:7px}
 .ftr-cols{display:grid;grid-template-columns:repeat(4,1fr) 1.5fr;gap:32px;padding:48px 0}
-.ftr h2{font-size:16px;font-weight:700;letter-spacing:0;color:#fff;margin-bottom:14px}
+.ftr h2{font-size:16px;font-weight:600;letter-spacing:0;color:#fff;margin-bottom:14px}
 .ftr ul{list-style:none;margin:0;padding:0}
 .ftr li a{display:inline-block;padding:6px 0}
 .ftr address{font-style:normal;line-height:1.65}
@@ -368,10 +525,6 @@ details p{padding:0 40px 24px 0;color:var(--body)}
 
 /* one orchestrated moment: hero load */
 @media (prefers-reduced-motion:no-preference){
-  .hero-vis .ph-front{animation:rise .5s .05s ease-out both}
-  .hero-vis .ph-back{animation:rise .5s ease-out both}
-  .hero-vis .c1{animation:pop .35s .45s ease-out both}
-  .hero-vis .c2{animation:pop .35s .6s ease-out both}
   @keyframes rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
   @keyframes pop{from{opacity:0;scale:.92}to{opacity:1;scale:1}}
 }
@@ -379,9 +532,8 @@ details p{padding:0 40px 24px 0;color:var(--body)}
 
 /* tablet */
 @media (max-width:1020px){
-  .hero .wrap,.kiara .wrap,.founder .wrap,.faq .wrap{grid-template-columns:1fr}
-  .hero-vis{height:560px;max-width:620px;width:100%;margin:0 auto}
-  .hero-vis::before{left:-50vw;right:-50vw;border-radius:0;bottom:-60px}
+  .iphone{display:none}
+  .auto .wrap,.hero .wrap,.kiara .wrap,.founder .wrap,.faq .wrap{grid-template-columns:1fr}
   .facts ul{grid-template-columns:1fr 1fr;row-gap:24px}
   .facts li:nth-child(3){border-left:0}
   .step{grid-template-columns:1fr;gap:32px}
@@ -399,11 +551,6 @@ details p{padding:0 40px 24px 0;color:var(--body)}
   .hero{padding-top:28px}
   .cta-row .btn{width:100%}
   .stores img{height:42px}
-  .hero-vis{height:470px}
-  .hero-vis .ph-back{width:180px;right:2%;top:30px}
-  .hero-vis .ph-front{width:196px;left:4%;top:76px}
-  .hero-vis .c1{left:auto;right:0;top:300px}
-  .hero-vis .c2{display:none}
   .call{padding:10px 12px 10px 10px;max-width:230px}
   .call b{font-size:15px}
   .call small{font-size:12px}
@@ -433,12 +580,16 @@ details p{padding:0 40px 24px 0;color:var(--body)}
   .kiara-vis .kq{left:0;right:0;max-width:none}
   .panel .peek{height:320px;padding-top:32px}
   .panel .peek img{width:230px}
+  .panel .peek.web{padding:24px 0 0 16px}
+  .panel .peek.web img{width:560px}
+  .kiara-vis img{width:270px}
+  .auto-card{padding:22px 18px;border-radius:22px}
   .panel .txt{padding:28px 24px 32px}
   .tab{padding:0 16px;font-size:15px}
   .calc-left,.calc-right{padding:26px 20px}
   .calc-split{grid-template-columns:1fr}
   .price-cta .btn{width:100%}
-  .final{padding-bottom:72px}
+  .final{padding:72px 0}
   .final-box{padding:48px 24px;border-radius:26px}
   .mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease-out}
   .mbar.show{transform:none}
@@ -569,8 +720,8 @@ details p{padding:0 40px 24px 0;color:var(--body)}
   <div class="wrap">
     <div>
       <a class="kiara-link" href="/kiara-ai-hr-assistant"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>New: Kiara, your AI HR assistant</a>
-      <h1>Know who's in, who's on leave, and what everyone gets paid.</h1>
-      <p class="lead">DUNE by Dyzo is one app for your office's attendance, leave and salary records. Your team checks in from their phones, asks for leave in the app, and at month end you download a salary-ready report.</p>
+      <h1>Reach the office. Attendance marks itself.</h1>
+      <p class="lead">With <strong>Auto Punch In &amp; Out on Android</strong>, DUNE checks your team in when they reach the office and out when they leave after shift. Leave and salary records sit in the same app.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/register">Start 3 months free</a>
         <a class="btn btn-line" href="https://wa.me/918852885766?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20DUNE." target="_blank" rel="noopener"><svg class="i" aria-hidden="true" style="color:#1FA855"><use href="#i-wa"/></svg>Book free demo</a>
@@ -582,10 +733,15 @@ details p{padding:0 40px 24px 0;color:var(--body)}
       </div>
     </div>
     <div class="hero-vis">
-      <img class="ph ph-back" src="assets/app-monthly-summary.webp" alt="DUNE monthly summary screen showing 172:30 work hours, 21 of 22 present days and a 98.2% punctuality score" width="900" height="1770" fetchpriority="high">
-      <img class="ph ph-front" src="assets/app-team.webp" alt="DUNE team directory showing 24 members, 21 in office today" width="900" height="1770" fetchpriority="high">
-      <div class="call c1" aria-hidden="true"><span class="ib"><svg class="i"><use href="#i-users"/></svg></span><span><b>21 of 24 in office</b><small>Team Directory, live today</small></span></div>
-      <div class="call c2" aria-hidden="true"><span class="ib am"><svg class="i"><use href="#i-clock"/></svg></span><span><b>172:30 hrs logged</b><small>Monthly Summary, November</small></span></div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="fx-building" viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="fx-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="4" fill="#fff"/><path d="M4.5 20.5c.8-4 3.9-6.3 7.5-6.3s6.7 2.3 7.5 6.3" fill="#fff"/></symbol>
+<symbol id="fx-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="fx-out" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+      <div class="hv" id="hv" role="img" aria-label="Animation: an employee walks into the office area and is punched in automatically on Android, then punched out automatically when leaving after the shift.">
+        <div class="hv-stage" id="hvStage" aria-hidden="true"><div class="map"><svg class="roads" viewBox="0 0 440 536" preserveAspectRatio="none"><rect x="20" y="40" width="120" height="70" rx="12" fill="#E8E2D6"></rect><rect x="300" y="380" width="120" height="120" rx="14" fill="#DCEBD6"></rect><rect x="24" y="300" width="70" height="80" rx="12" fill="#E8E2D6"></rect><rect x="330" y="60" width="90" height="110" rx="12" fill="#E8E2D6"></rect><rect x="160" y="440" width="110" height="70" rx="12" fill="#E8E2D6"></rect><path d="M-10 470 C120 420 160 360 215 266 S330 120 450 90" stroke="#FFFFFF" stroke-width="22" fill="none" stroke-linecap="round"></path><path d="M-10 200 H450" stroke="#FFFFFF" stroke-width="14" fill="none"></path><path d="M120 -10 V550" stroke="#FFFFFF" stroke-width="12" fill="none"></path><path d="M300 -10 C290 160 320 300 280 550" stroke="#FFFFFF" stroke-width="12" fill="none"></path><path d="M-10 400 C120 390 240 420 450 360" stroke="#FFFFFF" stroke-width="9" fill="none"></path></svg><span class="map-k">Office geo-fence</span><div class="fence" id="fence"></div><div class="fence-ring"></div><div class="office"><svg><use href="#fx-building"></use></svg></div><span class="office-tag">Your office · 100 m</span><div class="walker" id="walker"><span class="burst"></span><span class="burst b2"></span><span class="tag" id="tag">IN ✓</span><span class="gps"></span><span class="me"><svg><use href="#fx-user"></use></svg></span><span class="bub" id="bub">Priya · <i>11:51 AM</i></span></div></div><div class="phone"><div class="scr"><div class="flash" id="flash"><div class="card"><span class="fl-ic"><svg><use href="#fx-check" id="flashUse"/></svg></span><b id="flashTitle">Punched in</b><strong id="flashTime">09:06 AM</strong><small id="flashNote">Automatically, you are at the office</small></div></div><div class="a-bar"><span class="l"><span class="ham"><i></i><i></i><i></i></span><span class="nm">Dune</span></span><span class="pp">P</span></div><div class="a-hi" id="aHi">Good Morning Priya!</div><div class="a-days" id="aDays"><span class="a-day"><small>WED</small><b>02</b></span><span class="a-day"><small>THU</small><b>03</b></span><span class="a-day on"><small>FRI</small><b>04</b></span><span class="a-day"><small>SAT</small><b>05</b></span><span class="a-day"><small>SUN</small><b>06</b></span><span class="a-day"><small>MON</small><b>07</b></span></div><div class="a-today"><div class="a-row"><div><h4>Today</h4><div class="a-meta"><div>📍 Accuracy: 100 meters</div><div>Distance: <span class="dist in" id="aDist">70 m · Inside</span></div><div>Your office, Jaipur</div></div></div><div class="a-times"><span class="a-t set" id="tIn"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l2 1"></path><path d="M15 18l2 2 3-3"></path></svg></span><span class="v">09:06 AM</span></span><span class="a-t" id="tOut"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l2 1"></path><path d="M16 17h5M19 15l2 2-2 2"></path></svg></span><span class="v">--:-- PM</span></span><span class="a-t" id="tHrs"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg></span><span class="v">2:44 hrs</span></span></div></div><div class="a-btn" id="aBtn"><span class="lbl">Punch Out</span></div></div><div class="a-tabs"><span class="on">Attendance</span><span>Holidays</span><span>Leaves</span></div><div class="a-cal" id="aCal"><b>December</b><small>2026</small><div class="g"><i>Mon</i><i>Tue</i><i>Wed</i><i>Thu</i><i>Fri</i><i>Sat</i><i>Sun</i><i></i><i>1</i><i>2</i><i>3</i><i class="d1">4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i></div></div><div class="a-nav"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"></path><path d="M10 20v-5h4v5"></path></svg>Home</span><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 20h16M7 17V9M12 17V5M17 17v-6"></path></svg>Reports</span><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5h6v2M3 12h18"></path></svg>Leaves</span><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Attendance</span></div></div></div><div class="toast in" id="toastIn"><span class="ic"><svg><use href="#fx-check"></use></svg></span><div><b>Auto punch in · 09:06 AM</b><span>Priya entered the office area</span></div></div><div class="toast out" id="toastOut"><span class="ic"><svg><use href="#fx-out"></use></svg></span><div><b>Auto punch out · 06:15 PM</b><span>Left after shift · 9h 09m worked</span></div></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -594,12 +750,33 @@ details p{padding:0 40px 24px 0;color:var(--body)}
   <div class="wrap">
     <ul>
       <li><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span><b>Unlimited staff</b><small>One yearly price, no per-person fee</small></span></li>
-      <li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Office-area check-in</b><small>Punch in works only at your office</small></span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Auto punch in &amp; out</b><small>On Android, at your office area</small></span></li>
       <li><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Android, iPhone, web</b><small>Staff on the app, HR on the dashboard</small></span></li>
       <li><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span><b>Salary-ready reports</b><small>Month-end CSV in one click</small></span></li>
     </ul>
   </div>
 </div>
+
+<!-- AUTO PUNCH -->
+<section class="sec auto" id="auto-punch">
+  <div class="wrap">
+    <div>
+      <h2>Phone in the pocket. Attendance done.</h2>
+      <p class="lead">Auto Punch In &amp; Out is for <strong>Android phones</strong>. An employee turns it on once, and DUNE marks the day without anyone opening the app.</p>
+      <p class="auto-note">It is optional. The employee switches it on in Profile and allows location "all the time". DUNE does not keep a continuous location history. <a href="/privacy-policy">Privacy policy</a></p>
+    </div>
+    <div class="auto-card">
+      <ol>
+        <li><span class="ib"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><span><b>Enters the office area</b><small>Checked in on its own, in the scheduled check-in time</small></span></li>
+        <li><span class="ib am"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span><b>Leaves after the shift ends</b><small>Checked out on its own, even if the app is closed</small></span></li>
+      </ol>
+      <figure>
+        <img src="assets/s-autoout-chip.webp" alt="DUNE app showing 37 metres from PRP Webs and Auto Out at 06:15 PM" width="688" height="87" loading="lazy">
+        <figcaption>From the DUNE app</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
 <!-- REGISTER VS DUNE -->
 <section class="sec register" id="features">
@@ -647,8 +824,8 @@ details p{padding:0 40px 24px 0;color:var(--body)}
         <span class="dot" aria-hidden="true"></span>
         <div>
           <div class="time"><b>09:06</b><span>Morning</span></div>
-          <h3>Your team checks in from their phones.</h3>
-          <p>Set your office location once. The Punch In button works only inside that area, so check-ins come from the office, not from home.</p>
+          <h3>Your team reaches the office, and check-in is done.</h3>
+          <p>Set your office location once. Check-in works only inside that area, and on Android it can happen on its own with Auto Punch In.</p>
           <ul class="checks">
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Office hours, breaks, full-day and half-day rules you set</li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Daily, weekly and monthly records for every employee</li>
@@ -657,9 +834,9 @@ details p{padding:0 40px 24px 0;color:var(--body)}
         </div>
         <div class="step-vis">
           <div class="disc" aria-hidden="true"></div>
-          <img class="ph" src="assets/app-home.webp" alt="DUNE home screen after checking in at 09:06 AM, with the Punch Out button" width="900" height="1770" loading="lazy">
-          <div class="call ca" aria-hidden="true"><span class="ib"><svg class="i"><use href="#i-pin"/></svg></span><span><b>Checked in, 09:06 AM</b><small>Location accuracy: 100 meters</small></span></div>
-          <div class="call cb" aria-hidden="true"><span class="ib"><svg class="i"><use href="#i-clock"/></svg></span><span><b>Punch Out</b><small>Hours counted on their own</small></span></div>
+          <img class="ph" src="assets/s-home.webp" alt="DUNE home screen with in time 09:06 AM, working hours and the Punch Out button" width="860" height="1759" loading="lazy">
+          <div class="call ca" aria-hidden="true"><span class="ib"><svg class="i"><use href="#i-pin"/></svg></span><span><b>Checked in, 09:06 AM</b><small>24m from PRP Webs</small></span></div>
+          <div class="call cb" aria-hidden="true"><span class="ib"><svg class="i"><use href="#i-clock"/></svg></span><span><b>GPS Active</b><small>Working hours counted live</small></span></div>
         </div>
       </li>
       <li class="step" id="leaves">
@@ -676,9 +853,9 @@ details p{padding:0 40px 24px 0;color:var(--body)}
         </div>
         <div class="step-vis am">
           <div class="disc" aria-hidden="true"></div>
-          <img class="ph" src="assets/app-leaves.webp" alt="DUNE leaves screen with pending work-from-home and half-day requests" width="900" height="1770" loading="lazy">
-          <div class="call ca" aria-hidden="true"><span class="ib am"><svg class="i"><use href="#i-cal"/></svg></span><span><b>Apply Leave</b><small>Or apply for a colleague</small></span></div>
-          <div class="call cb" aria-hidden="true"><span class="ib am"><svg class="i"><use href="#i-clock"/></svg></span><span><b>Pending</b><small>Waiting for the manager</small></span></div>
+          <img class="ph" src="assets/s-team-leaves.webp" alt="DUNE team leaves: four people on leave today, one approved and three pending" width="868" height="1759" loading="lazy">
+          <div class="call ca" aria-hidden="true"><span class="ib am"><svg class="i"><use href="#i-cal"/></svg></span><span><b>4 on leave today</b><small>8 more coming up</small></span></div>
+          <div class="call cb" aria-hidden="true"><span class="ib am"><svg class="i"><use href="#i-clock"/></svg></span><span><b>3 pending</b><small>Waiting for approval</small></span></div>
         </div>
       </li>
       <li class="step" id="payroll">
@@ -695,10 +872,10 @@ details p{padding:0 40px 24px 0;color:var(--body)}
         </div>
         <div class="step-vis dk">
           <div class="disc" aria-hidden="true"></div>
-          <img class="ph two-a" src="assets/app-attendance-salary.webp" alt="DUNE attendance calendar with a link to view the month's payment slip" width="900" height="1770" loading="lazy">
-          <img class="ph two-b" src="assets/app-profile.webp" alt="DUNE employee profile with downloadable monthly salary slips" width="900" height="1770" loading="lazy">
-          <div class="call ca" aria-hidden="true"><span class="ib"><svg class="i"><use href="#i-wallet"/></svg></span><span><b>Tap to view payment slip</b><small>Days and salary for the month</small></span></div>
-          <div class="call cb" aria-hidden="true"><span class="ib am"><svg class="i"><use href="#i-file"/></svg></span><span><b>12 salary slips</b><small>Download as PDF</small></span></div>
+          <img class="ph two-a" src="assets/s-attendance-atul.webp" alt="An employee's December attendance calendar with present days and monthly summary" width="794" height="1658" loading="lazy">
+          <img class="ph two-b" src="assets/s-attendance-amit.webp" alt="Another employee's attendance with a half day, leave and a missed punch" width="803" height="1656" loading="lazy">
+          <div class="call ca" aria-hidden="true"><span class="ib"><svg class="i"><use href="#i-wallet"/></svg></span><span><b>Download the month</b><small>Attendance for each person</small></span></div>
+          <div class="call cb" aria-hidden="true"><span class="ib am"><svg class="i"><use href="#i-file"/></svg></span><span><b>Missed punches shown</b><small>Fix them before salary</small></span></div>
         </div>
       </li>
     </ol>
@@ -731,10 +908,10 @@ details p{padding:0 40px 24px 0;color:var(--body)}
       <h2>Your team asks <span style="color:var(--amber)">Kiara</span>, not HR.</h2>
       <p class="lead">Kiara is the HR assistant inside DUNE. Employees ask about their attendance, leave balance, payslips or holidays in plain words, and Kiara answers from their own records.</p>
       <ul class="ask" aria-label="Questions you can ask Kiara">
-        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>How many leaves do I have left?</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>What were my hours last week?</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>When is the next holiday?</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Who forgot to check out yesterday?</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>How many leaves do I have available?</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Show my attendance this month</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>I would like to apply for leave</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>What are the upcoming holidays?</li>
       </ul>
       <div class="cta-row">
         <a class="btn btn-primary" href="/register">Start 3 months free</a>
@@ -742,11 +919,7 @@ details p{padding:0 40px 24px 0;color:var(--body)}
       </div>
     </div>
     <div class="kiara-vis">
-      <div class="browser">
-        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>dune.dyzo.ai/kiara</span></div>
-        <img src="assets/kiara-hr-dashboard.webp" alt="Kiara in the DUNE web dashboard answering which employees forgot to check out, with the matching attendance rows" width="1600" height="774" loading="lazy">
-      </div>
-      <div class="call kq" aria-hidden="true"><span class="ib dk"><svg class="i"><use href="#i-spark"/></svg></span><span><b>"Who checked in yesterday and forgot to check out?"</b><small>Kiara checks the records and shows the rows</small></span></div>
+      <img src="assets/s-kiara.webp" alt="Kiara in the DUNE app with suggested questions about attendance, leave balance, applying for leave, holidays and shift policy" width="866" height="1747" loading="lazy">
     </div>
   </div>
 </section>
@@ -763,7 +936,7 @@ details p{padding:0 40px 24px 0;color:var(--body)}
       <button class="tab" role="tab" id="t-emp" aria-controls="p-emp" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Employees</button>
     </div>
     <div class="panel" role="tabpanel" id="p-own" aria-labelledby="t-own">
-      <div class="peek"><img src="assets/app-monthly-summary.webp" alt="Monthly summary screen with work hours, present days and punctuality" width="900" height="1770" loading="lazy"></div>
+      <div class="peek web"><img src="assets/s-web-dashboard.webp" alt="DUNE web dashboard: total employees, present today, pending leave requests and holidays" width="1500" height="740" loading="lazy"></div>
       <div class="txt">
         <h3>Owners and HR</h3>
         <p class="where">On the web dashboard</p>
@@ -775,7 +948,7 @@ details p{padding:0 40px 24px 0;color:var(--body)}
       </div>
     </div>
     <div class="panel am" role="tabpanel" id="p-man" aria-labelledby="t-man" hidden>
-      <div class="peek"><img src="assets/app-leaves.webp" alt="Leave requests waiting for approval" width="900" height="1770" loading="lazy"></div>
+      <div class="peek"><img src="assets/s-team.webp" alt="Team screen showing who has checked in" width="808" height="1665" loading="lazy"></div>
       <div class="txt">
         <h3>Managers</h3>
         <p class="where">On the app or the web</p>
@@ -787,12 +960,12 @@ details p{padding:0 40px 24px 0;color:var(--body)}
       </div>
     </div>
     <div class="panel mt" role="tabpanel" id="p-emp" aria-labelledby="t-emp" hidden>
-      <div class="peek"><img src="assets/app-profile.webp" alt="Employee profile with salary slips" width="900" height="1770" loading="lazy"></div>
+      <div class="peek"><img src="assets/s-profile.webp" alt="Employee profile in the DUNE app" width="857" height="1735" loading="lazy"></div>
       <div class="txt">
         <h3>Employees</h3>
         <p class="where">On Android or iPhone</p>
         <ul class="checks">
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Punch in and out from the office</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Punch in and out, or turn on auto punch (Android)</li>
           <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Apply for leave and see its status</li>
           <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Check attendance, payslips and holidays</li>
         </ul>
@@ -856,10 +1029,19 @@ details p{padding:0 40px 24px 0;color:var(--body)}
     <div>
       <h2>Questions people ask before signing up</h2>
       <p class="lead">Can't find yours? <a href="https://wa.me/918852885766?text=Hi%2C%20I%20have%20a%20question%20about%20DUNE." target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>
+      <div class="iphone">
+        <div class="isc">
+          <div class="ibar" aria-hidden="true"><b>5:20</b><span class="island"></span>
+            <svg viewBox="0 0 50 14"><path d="M1 11h2v2H1zM5 8h2v5H5zM9 5h2v8H9zM13 2h2v11h-2z"/><rect x="24" y="2" width="21" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="26" y="4" width="17" height="6" rx="1.5"/><path d="M46.5 5v4a2 2 0 0 0 0-4z"/></svg>
+          </div>
+          <img src="assets/s-home-screen.webp" alt="DUNE app home screen on a phone: salary till date, today's punch in time and working hours" width="776" height="1578" loading="lazy">
+        </div>
+      </div>
     </div>
     <div>
       <details open><summary>What is DUNE by Dyzo?</summary><p>DUNE by Dyzo is an HR app for offices. It keeps employee attendance, leave requests, salary records and everyday HR work in one place, with an Android app, an iPhone app and a web dashboard.</p></details>
       <details><summary>How do employees mark attendance?</summary><p>They punch in and out from the DUNE app on their phone. You set your office location, and check-in works only inside that area. HR sees every day's records on the dashboard.</p></details>
+      <details><summary>Can attendance be marked automatically?</summary><p>Yes, on Android phones. An employee can turn on Auto Punch In &amp; Out in Profile and allow location all the time. DUNE then checks them in when they enter the office area during check-in time, and checks them out when they leave after the shift. It is optional.</p></details>
       <details><summary>How does leave work?</summary><p>Employees apply for leave in the app, managers approve or reject it, and approved leave is counted in that month's attendance automatically. Leave balances and the holiday list are visible to everyone.</p></details>
       <details><summary>Does it calculate salary?</summary><p>DUNE counts present days, leave, half days and weekly offs for every employee and keeps salary details, payslips and deductions. At month end you download the summary as a CSV for payroll.</p></details>
       <details><summary>What is Kiara?</summary><p>Kiara is the AI HR assistant inside DUNE. Employees can ask about their attendance, leave balance, payslips, holidays and shift timings, and apply for leave, by typing a question.</p></details>
@@ -867,6 +1049,42 @@ details p{padding:0 40px 24px 0;color:var(--body)}
       <details><summary>Is there a mobile app?</summary><p>Yes. DUNE is on the App Store and Google Play, and HR teams can also use the web dashboard from any browser.</p></details>
       <details><summary>How long does setup take?</summary><p>Sign up, add your office location and working hours, and invite your team. Once they install the app they can start checking in. If you'd like help, book a free demo on WhatsApp.</p></details>
     </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="sec blog" id="blog">
+  <div class="wrap">
+    <div class="blog-head">
+      <h2>From the DUNE blog</h2>
+      <a class="btn btn-line" href="/blog/">See all articles</a>
+    </div>
+    <ul class="posts">
+      <li class="post">
+        <img src="assets/blog-1.webp" alt="" width="960" height="640" loading="lazy">
+        <div class="post-txt">
+          <p class="post-meta"><time datetime="2026-12-04">4 Dec 2026</time><span>6 min read</span></p>
+          <h3><a href="/blog/digital-attendance-tracking-workplace-productivity/">How Digital Attendance Tracking Can Improve Workplace Productivity</a></h3>
+          <p>How replacing registers and spreadsheets with real-time attendance and leave records helps a team.</p>
+        </div>
+      </li>
+      <li class="post">
+        <img src="assets/blog-2.webp" alt="" width="960" height="640" loading="lazy">
+        <div class="post-txt">
+          <p class="post-meta"><time datetime="2026-12-04">4 Dec 2026</time><span>7 min read</span></p>
+          <h3><a href="/blog/common-hr-challenges-growing-businesses/">7 Common HR Challenges Faced by Growing Businesses and How to Overcome Them</a></h3>
+          <p>Attendance errors, messy leave approvals and salary mistakes, and how to fix them.</p>
+        </div>
+      </li>
+      <li class="post">
+        <img src="assets/blog-3.webp" alt="" width="960" height="640" loading="lazy">
+        <div class="post-txt">
+          <p class="post-meta"><time datetime="2026-12-02">2 Dec 2026</time><span>6 min read</span></p>
+          <h3><a href="/blog/future-of-workforce-management-hr-technology/">The Future of Workforce Management: How Technology Is Changing HR</a></h3>
+          <p>How AI, HR automation and cloud software are changing HR, and what Indian businesses can do now.</p>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -971,6 +1189,7 @@ details p{padding:0 40px 24px 0;color:var(--body)}
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is DUNE by Dyzo?","acceptedAnswer":{"@type":"Answer","text":"DUNE by Dyzo is an HR app for offices. It keeps employee attendance, leave requests, salary records and everyday HR work in one place, with an Android app, an iPhone app and a web dashboard."}},
 {"@type":"Question","name":"How do employees mark attendance?","acceptedAnswer":{"@type":"Answer","text":"They punch in and out from the DUNE app on their phone. You set your office location, and check-in works only inside that area. HR sees every day's records on the dashboard."}},
+{"@type":"Question","name":"Can attendance be marked automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes, on Android phones. An employee can turn on Auto Punch In & Out in Profile and allow location all the time. DUNE then checks them in when they enter the office area during check-in time, and checks them out when they leave after the shift. It is optional."}},
 {"@type":"Question","name":"How does leave work?","acceptedAnswer":{"@type":"Answer","text":"Employees apply for leave in the app, managers approve or reject it, and approved leave is counted in that month's attendance automatically. Leave balances and the holiday list are visible to everyone."}},
 {"@type":"Question","name":"Does it calculate salary?","acceptedAnswer":{"@type":"Answer","text":"DUNE counts present days, leave, half days and weekly offs for every employee and keeps salary details, payslips and deductions. At month end you download the summary as a CSV for payroll."}},
 {"@type":"Question","name":"What is Kiara?","acceptedAnswer":{"@type":"Answer","text":"Kiara is the AI HR assistant inside DUNE. Employees can ask about their attendance, leave balance, payslips, holidays and shift timings, and apply for leave, by typing a question."}},
@@ -1055,6 +1274,78 @@ details p{padding:0 40px 24px 0;color:var(--body)}
   vid.addEventListener('play', function(){ setTimeout(function(){ vid.controls = true; }, 0); vstate(); });
   vid.addEventListener('pause', vstate);
   vid.addEventListener('ended', vstate);
+
+  // hero: walk into the office area -> auto punch in, leave after shift -> auto punch out
+  (function(){
+    var box = document.getElementById('hv'), stage = document.getElementById('hvStage');
+    if (!box || !stage) return;
+    function fit(){ var k = Math.min(1, box.clientWidth / 600); stage.style.transform = 'scale(' + k + ')'; stage.style.left = Math.max(0, (box.clientWidth - 600 * k) / 2) + 'px'; box.style.height = 600 * k + 'px'; }
+    fit(); window.addEventListener('resize', fit);
+    var el = function(id){ return document.getElementById(id); };
+    var now = new Date(), names = ['SUN','MON','TUE','WED','THU','FRI','SAT'], days = '';
+    for (var d = -2; d <= 3; d++){ var x = new Date(now); x.setDate(now.getDate() + d); days += '<span class="a-day' + (d ? '' : ' on') + '"><small>' + names[x.getDay()] + '</small><b>' + ('0' + x.getDate()).slice(-2) + '</b></span>'; }
+    el('aDays').innerHTML = days;
+    var cal = el('aCal'), months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    cal.querySelector('b').textContent = months[now.getMonth()];
+    cal.querySelector('small').textContent = now.getFullYear();
+    var lead = (new Date(now.getFullYear(), now.getMonth(), 1).getDay() + 6) % 7, grid = '';
+    ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function(n){ grid += '<i>' + n + '</i>'; });
+    for (var e = 0; e < lead; e++) grid += '<i></i>';
+    for (var n = 1; n <= 14 - lead; n++) grid += '<i' + (n === now.getDate() ? ' class="d1"' : '') + '>' + n + '</i>';
+    cal.querySelector('.g').innerHTML = grid;
+
+    var flash = el('flash'), walker = el('walker'), time = el('bub').querySelector('i'), fence = el('fence'), dist = el('aDist'), btn = el('aBtn'), label = btn.querySelector('.lbl');
+    var tIn = el('tIn'), tOut = el('tOut'), tHrs = el('tHrs'), hi = el('aHi'), toastIn = el('toastIn'), toastOut = el('toastOut');
+    var office = {x:215, y:266}, radius = 130, A = {x:44, y:476}, B = {x:128, y:246}, C = {x:62, y:98}, LOOP = 15000;
+    function ease(t){ return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+    function mix(a, b, t){ return {x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t}; }
+    function at(t){ return t < 3200 ? mix(A, B, ease(t / 3200)) : t < 8000 ? B : t < 11200 ? mix(B, C, ease((t - 8000) / 3200)) : C; }
+    function away(p){ return Math.hypot(p.x - office.x, p.y - office.y); }
+    var enter = 0, leave = 8000, t;
+    for (t = 0; t < 3200; t += 10) if (away(at(t)) < radius){ enter = t; break; }
+    for (t = 8000; t < 11200; t += 10) if (away(at(t)) >= radius){ leave = t; break; }
+    var tin = enter + 700, tout = leave - 250, phase = -1;
+    function clock(m){ var h = Math.floor(m / 60), mm = Math.round(m % 60); return ('0' + ((h + 11) % 12 + 1)).slice(-2) + ':' + ('0' + mm).slice(-2) + (h >= 12 ? ' PM' : ' AM'); }
+    function set(node, v){ var s = node.querySelector('.v'); if (s.textContent !== v) s.textContent = v; }
+    function pop(node){ node.classList.remove('set'); void node.offsetWidth; node.classList.add('set'); }
+    function frame(t){
+      var p = at(t), far = away(p), inside = far < radius;
+      walker.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)';
+      walker.style.opacity = t < 400 ? t / 400 : t > LOOP - 700 ? Math.max(0, (LOOP - t) / 700) : 1;
+      walker.classList.toggle('walk', t < 3200 || (t > 8000 && t < 11200));
+      fence.classList.toggle('on', inside);
+      dist.textContent = Math.max(5, Math.round(far * 100 / radius / 5) * 5) + ' m' + (inside ? ' \u00B7 Inside' : ' \u00B7 Outside');
+      dist.className = 'dist ' + (inside ? 'in' : 'out');
+      var next = t < tin ? 0 : t < tout ? 1 : 2, start = 9 * 60 + 6, worked = 9 * 60 + 9;
+      if (next === 0) time.textContent = '09:04 AM';
+      else if (next === 1){ var f = Math.max(0, t - tin - 2600) / (tout - tin - 2600), m = f * worked; time.textContent = clock(start + m); set(tHrs, Math.floor(m / 60) + ':' + ('0' + Math.floor(m % 60)).slice(-2) + ' hrs'); hi.textContent = f < .35 ? 'Good Morning Priya!' : f < .75 ? 'Good Afternoon Priya!' : 'Good Evening Priya!'; }
+      else time.textContent = '06:15 PM';
+      if (next !== phase){
+        if (next === 0){ set(tIn, '--:-- AM'); set(tOut, '--:-- PM'); set(tHrs, '--:-- hrs'); label.textContent = 'Punch In'; btn.classList.remove('done'); hi.textContent = 'Good Morning Priya!'; }
+        if (next === 1){ set(tIn, '09:06 AM'); set(tOut, '--:-- PM'); pop(tIn); label.textContent = 'Punch Out'; btn.classList.remove('done'); }
+        if (next === 2){ set(tIn, '09:06 AM'); set(tOut, '06:15 PM'); set(tHrs, '9:09 hrs'); pop(tOut); pop(tHrs); label.textContent = 'Punched Out'; btn.classList.add('done'); hi.textContent = 'Good Evening Priya!'; }
+        phase = next;
+      }
+      var hitIn = t >= tin && t < tin + 2600, hitOut = t >= tout && t < tout + 2600;
+      walker.classList.toggle('hit-in', hitIn); walker.classList.toggle('hit-out', hitOut);
+      fence.classList.toggle('hit-in', hitIn); fence.classList.toggle('hit-out', hitOut);
+      if (hitIn || hitOut){
+        el('flashTitle').textContent = hitIn ? 'Punched in' : 'Punched out';
+        el('flashTime').textContent = hitIn ? '09:06 AM' : '06:15 PM';
+        el('flashNote').textContent = hitIn ? 'Automatically, on reaching office' : 'Automatically, on leaving after shift';
+        el('flashUse').setAttribute('href', hitIn ? '#fx-check' : '#fx-out');
+        el('tag').textContent = hitIn ? 'IN \u2713' : 'OUT \u2192';
+        flash.classList.toggle('out', hitOut);
+      }
+      flash.classList.toggle('show', hitIn || hitOut);
+      toastIn.classList.toggle('vis', t > tin && t < tin + 3600);
+      toastOut.classList.toggle('vis', t > tout && t < LOOP - 900);
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){ frame(tin + 3000); return; }
+    var t0 = performance.now(), seen = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(en){ seen = en[0].isIntersecting; }).observe(box);
+    (function tick(ts){ if (seen && ts) frame(Math.max(0, ts - t0) % LOOP); requestAnimationFrame(tick); })();
+  })();
 
   // pricing calculator (same numbers as the live pricing page)
   var r = document.getElementById('team'), crowd = document.getElementById('crowd');
