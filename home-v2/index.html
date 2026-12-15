@@ -884,25 +884,6 @@ details p{padding:0 40px 24px 0;color:var(--body)}
   </div>
 </section>
 
-<!-- VIDEO -->
-<section class="sec video" id="video">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>See DUNE in 40 seconds.</h2>
-      <p class="lead">Check-in, leave approval, the day's attendance and the month-end report, in one short video.</p>
-    </div>
-    <div class="player">
-      <video controls playsinline preload="none" poster="assets/dune-explainer-poster.jpg" width="1600" height="900" aria-label="DUNE product video: punch in from the phone, approve leave, see today's attendance and download month-end reports">
-        <source src="assets/dune-explainer.mp4" type="video/mp4">
-      </video>
-      <button class="vbtn" type="button" aria-label="Play video" hidden>
-        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
-      </button>
-    </div>
-  </div>
-</section>
-
 <!-- KIARA -->
 <section class="sec kiara" id="kiara">
   <div class="wrap">
@@ -1261,21 +1242,6 @@ details p{padding:0 40px 24px 0;color:var(--body)}
       if (d){ var n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); }
     });
   });
-
-  // video play / pause button (native controls appear once playback starts)
-  var player = document.querySelector('.player'), vid = player.querySelector('video'), vbtn = player.querySelector('.vbtn');
-  vid.controls = false; vbtn.hidden = false;
-  function vstate(){
-    var on = !vid.paused && !vid.ended;
-    player.classList.toggle('playing', on);
-    vbtn.setAttribute('aria-label', on ? 'Pause video' : 'Play video');
-  }
-  function vtoggle(){ if (vid.paused || vid.ended) vid.play(); else vid.pause(); }
-  vbtn.addEventListener('click', vtoggle);
-  vid.addEventListener('click', function(){ if (!vid.controls) vtoggle(); });
-  vid.addEventListener('play', function(){ setTimeout(function(){ vid.controls = true; }, 0); vstate(); });
-  vid.addEventListener('pause', vstate);
-  vid.addEventListener('ended', vstate);
 
   // hero: walk into the office area -> auto punch in, leave after shift -> auto punch out
   (function(){
